@@ -46,7 +46,7 @@ class FlashcardPracticeActivity : AppCompatActivity() {
             insets
         }
 
-        deckTitle = intent.getStringExtra("DECK_TITLE") ?: "Programming Practice"
+        deckTitle = intent.getStringExtra("DECK_TITLE") ?: "Programming Algorithms"
         findViewById<TextView>(R.id.tv_practice_title_avrv).text = deckTitle
 
         initCards()
@@ -92,38 +92,72 @@ class FlashcardPracticeActivity : AppCompatActivity() {
     }
 
     private fun initCards() {
-        cards = listOf(
-            FlashcardItem(
-                "1. Introduction to $deckTitle",
-                "Chapter 1",
-                "What are the primary theoretical foundations and goals of $deckTitle?",
-                "Core principles and theoretical foundations for $deckTitle.\n\nval masterConcept = true\nif (masterConcept) {\n  println(\"Ready for production!\")\n}"
-            ),
-            FlashcardItem(
-                "2. Syntax & Data Structures",
-                "Chapter 2",
-                "How do data structures optimize memory and execution time?",
-                "Data structures organize information in memory for rapid retrieval and manipulation.\n\nval stack = mutableListOf<String>()\nstack.push(\"Algorithm\")"
-            ),
-            FlashcardItem(
-                "3. Control Flow & Loops",
-                "Chapter 3",
-                "When should you choose a while loop over a for loop?",
-                "Controlling execution flow using conditional statements, branching, and iterative loops.\n\nfor (i in 1..5) {\n  println(\"Iteration \$i\")\n}"
-            ),
-            FlashcardItem(
-                "4. Functions & Modularity",
-                "Chapter 4",
-                "What is the advantage of encapsulating logic into reusable functions?",
-                "Encapsulating logic into modular, reusable functions with proper parameters and return types.\n\nfun executeTask(param: String): Boolean {\n  return param.isNotEmpty()\n}"
-            ),
-            FlashcardItem(
-                "5. Optimization & Best Practices",
-                "Chapter 5",
-                "What standards ensure clean and maintainable production code?",
-                "Writing clean, efficient code adhering to solid architecture and memory management standards."
+        cards = when {
+            deckTitle.contains("Network", ignoreCase = true) -> listOf(
+                FlashcardItem(
+                    "TCP 3-Way Handshake",
+                    "Networking Core",
+                    "What are the three sequential steps used to establish a reliable TCP network connection?",
+                    "1. SYN: Client sends synchronization packet.\n2. SYN-ACK: Server acknowledges and sends its own sync.\n3. ACK: Client acknowledges server response, establishing connection."
+                ),
+                FlashcardItem(
+                    "TCP vs UDP Protocol",
+                    "Transport Layer",
+                    "What is the key functional difference between TCP and UDP protocols?",
+                    "• TCP: Connection-oriented, reliable, ordered delivery with error checking and retransmission.\n• UDP: Connectionless, fast, unreliable delivery with no guaranteed ordering (ideal for live video/gaming)."
+                ),
+                FlashcardItem(
+                    "IPv4 Subnet Mask",
+                    "IP Addressing",
+                    "What purpose does an IP subnet mask serve in a computer network?",
+                    "A 32-bit mask used to partition an IP address into distinct Network ID and Host ID components, determining local vs remote routing."
+                ),
+                FlashcardItem(
+                    "DNS (Domain Name System)",
+                    "Application Layer",
+                    "How does the Domain Name System function across the internet?",
+                    "Translates human-readable domain names (e.g., github.com) into machine-routable numerical IP addresses (e.g., 192.0.2.1)."
+                ),
+                FlashcardItem(
+                    "OSI Model Layer 3 (Network)",
+                    "Architecture",
+                    "What core function does Layer 3 (Network Layer) perform in the OSI model?",
+                    "Handles logical addressing, packet routing across multiple disparate networks, and path determination using routers."
+                )
             )
-        )
+            else -> listOf(
+                FlashcardItem(
+                    "Big-O Algorithm Complexity",
+                    "Algorithms",
+                    "What does Big-O notation measure in computer science?",
+                    "Measures asymptotic time or space complexity as input size (n) scales.\n\n• O(1): Constant\n• O(log n): Binary Search\n• O(n): Linear Scan\n• O(n²): Nested Loops"
+                ),
+                FlashcardItem(
+                    "Recursion in Functions",
+                    "Programming Logic",
+                    "What are the two mandatory components required in any recursive function?",
+                    "1. Base Case: The termination condition that stops recursion.\n2. Recursive Step: The operation that breaks the problem into smaller sub-problems moving toward the base case."
+                ),
+                FlashcardItem(
+                    "Val vs Var in Kotlin",
+                    "Language Syntax",
+                    "What is the difference between val and var variable declarations in Kotlin?",
+                    "• val: Immutable (read-only) reference once assigned.\n• var: Mutable variable whose assigned value can be modified during execution."
+                ),
+                FlashcardItem(
+                    "Binary Search Prerequisite",
+                    "Data Structures",
+                    "What is the essential precondition required before executing a binary search algorithm?",
+                    "The input array or collection MUST be fully sorted in ascending or descending order prior to search execution."
+                ),
+                FlashcardItem(
+                    "Object-Oriented Programming Pillars",
+                    "Software Design",
+                    "What are the four fundamental pillars of Object-Oriented Programming (OOP)?",
+                    "1. Encapsulation\n2. Inheritance\n3. Polymorphism\n4. Abstraction"
+                )
+            )
+        }
     }
 
     private fun setupFlipInteraction() {
@@ -143,7 +177,7 @@ class FlashcardPracticeActivity : AppCompatActivity() {
                         tvBody.text = card.frontPrompt
                         tvChapter.text = card.chapter
                     } else {
-                        tvHeading.text = "Answer / Explanation"
+                        tvHeading.text = "Answer & Technical Definition"
                         tvBody.text = card.backExplanation
                         tvChapter.text = "Flip Side"
                     }
