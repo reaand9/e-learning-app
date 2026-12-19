@@ -139,13 +139,14 @@
 
                         <ImageView
                             android:id="@+id/imageView64444"
-                            android:layout_width="150dp"
-                            android:layout_height="150dp"
+                            android:layout_width="120dp"
+                            android:layout_height="120dp"
                             android:layout_gravity="center"
                             android:layout_marginTop="15dp"
                             android:layout_marginBottom="15dp"
                             android:paddingTop="5dp"
-                            app:srcCompat="@drawable/chart" />
+                            app:srcCompat="@drawable/diagram"
+                            android:contentDescription="Network Diagram" />
 
                         <Button
                             android:id="@+id/button54"
@@ -197,13 +198,14 @@
 
                         <ImageView
                             android:id="@+id/imageView6799"
-                            android:layout_width="150dp"
-                            android:layout_height="150dp"
+                            android:layout_width="120dp"
+                            android:layout_height="120dp"
                             android:layout_gravity="center"
                             android:layout_marginTop="15dp"
                             android:layout_marginBottom="15dp"
                             android:paddingTop="5dp"
-                            app:srcCompat="@drawable/percent" />
+                            app:srcCompat="@drawable/brain"
+                            android:contentDescription="Brain Icon" />
 
                         <Button
                             android:id="@+id/button5313"
@@ -255,13 +257,14 @@
 
                         <ImageView
                             android:id="@+id/imageView6124"
-                            android:layout_width="150dp"
-                            android:layout_height="150dp"
+                            android:layout_width="120dp"
+                            android:layout_height="120dp"
                             android:layout_gravity="center"
                             android:layout_marginTop="15dp"
                             android:layout_marginBottom="15dp"
                             android:paddingTop="5dp"
-                            app:srcCompat="@drawable/percent2" />
+                            app:srcCompat="@drawable/compass"
+                            android:contentDescription="Compass Icon" />
 
                         <Button
                             android:id="@+id/button9876"
@@ -313,13 +316,14 @@
 
                         <ImageView
                             android:id="@+id/imageView6sefge"
-                            android:layout_width="150dp"
-                            android:layout_height="150dp"
+                            android:layout_width="120dp"
+                            android:layout_height="120dp"
                             android:layout_gravity="center"
                             android:layout_marginTop="15dp"
                             android:layout_marginBottom="15dp"
                             android:paddingTop="5dp"
-                            app:srcCompat="@drawable/percent3" />
+                            app:srcCompat="@drawable/ic_lock"
+                            android:contentDescription="Security Lock Icon" />
 
                         <Button
                             android:id="@+id/buttondrdfgs"
@@ -371,13 +375,14 @@
 
                         <ImageView
                             android:id="@+id/imageView6fgwr"
-                            android:layout_width="150dp"
-                            android:layout_height="150dp"
+                            android:layout_width="120dp"
+                            android:layout_height="120dp"
                             android:layout_gravity="center"
                             android:layout_marginTop="15dp"
                             android:layout_marginBottom="15dp"
                             android:paddingTop="5dp"
-                            app:srcCompat="@drawable/percent2" />
+                            app:srcCompat="@drawable/chat"
+                            android:contentDescription="Chat Code Icon" />
 
                         <Button
                             android:id="@+id/buttonsegs42"
