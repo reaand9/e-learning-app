@@ -4,20 +4,18 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.widget.Button
+import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.cardview.widget.CardView
+import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.bottomsheet.BottomSheetDialog
-import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.firestore.FirebaseFirestore
 
 class MainActivity : AppCompatActivity() {
-
-    private val db = FirebaseFirestore.getInstance()
-    private val auth = FirebaseAuth.getInstance()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,7 +29,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         setupNavigation()
-        setupCourseButtons()
+        loadHorizontalCourses()
         setupInteractiveCards()
     }
 
@@ -50,8 +48,90 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun loadHorizontalCourses() {
+        val container = findViewById<LinearLayout>(R.id.container_horizontal_courses_avrv)
+        container?.removeAllViews()
+
+        val courses = listOf(
+            Triple("course_networks", "Network Administration", R.drawable.diagram),
+            Triple("course_os", "Operating Systems", R.drawable.brain),
+            Triple("course_os_unix", "Alternative Operating Systems", R.drawable.compass),
+            Triple("course_cybersecurity", "Ethical Hacking", R.drawable.ic_lock),
+            Triple("course_programming", "Applications Development", R.drawable.chat)
+        )
+
+        for ((courseId, title, iconRes) in courses) {
+            val card = CardView(this).apply {
+                layoutParams = LinearLayout.LayoutParams(320.dpToPx(), LinearLayout.LayoutParams.WRAP_CONTENT).apply {
+                    setMargins(0, 0, 20, 0)
+                }
+                radius = 24f
+                cardElevation = 3f
+                setCardBackgroundColor(getColor(R.color.white))
+            }
+
+            val layout = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(28, 28, 28, 28)
+                gravity = android.view.Gravity.CENTER_HORIZONTAL
+            }
+
+            val titleTv = TextView(this).apply {
+                text = title
+                textSize = 20f
+                setTextColor(getColor(R.color.text_primary))
+                typeface = ResourcesCompat.getFont(this@MainActivity, R.font.poppins_regular)
+                setTypeface(typeface, android.graphics.Typeface.BOLD)
+                gravity = android.view.Gravity.CENTER
+            }
+
+            val subtitleTv = TextView(this).apply {
+                text = "Interactive Technology Course"
+                textSize = 13f
+                setTextColor(getColor(R.color.text_secondary))
+                typeface = ResourcesCompat.getFont(this@MainActivity, R.font.poppins_regular)
+                gravity = android.view.Gravity.CENTER
+                setPadding(0, 4, 0, 24)
+            }
+
+            val iv = ImageView(this).apply {
+                setImageResource(iconRes)
+                layoutParams = LinearLayout.LayoutParams(130.dpToPx(), 130.dpToPx()).apply {
+                    setMargins(0, 10, 0, 24)
+                }
+            }
+
+            val btn = androidx.appcompat.widget.AppCompatButton(this).apply {
+                text = "Continue Learning"
+                textSize = 15f
+                setTextColor(getColor(R.color.black))
+                background = androidx.core.content.ContextCompat.getDrawable(this@MainActivity, R.drawable.bg_primary_button_vibrant)
+                typeface = ResourcesCompat.getFont(this@MainActivity, R.font.poppins_regular)
+                setTypeface(typeface, android.graphics.Typeface.BOLD)
+                isAllCaps = false
+                layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 52.dpToPx())
+                setOnClickListener {
+                    val intent = Intent(this@MainActivity, CourseDetailActivity::class.java).apply {
+                        putExtra("COURSE_ID", courseId)
+                        putExtra("COURSE_TITLE", title)
+                    }
+                    startActivity(intent)
+                }
+            }
+
+            layout.addView(titleTv)
+            layout.addView(subtitleTv)
+            layout.addView(iv)
+            layout.addView(btn)
+            card.addView(layout)
+            container?.addView(card)
+        }
+    }
+
+    private fun Int.dpToPx(): Int = (this * resources.displayMetrics.density).toInt()
+
     private fun setupInteractiveCards() {
-        // Flashcards card -> Opens Flashcards Bottom Sheet Dialog matching reference UI
+        // Flashcards card -> Opens Flashcards Bottom Sheet Dialog
         findViewById<CardView>(R.id.card_flashcards_avrv)?.setOnClickListener {
             val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_flashcards_menu, findViewById(android.R.id.content), false)
             val bottomSheetDialog = BottomSheetDialog(this)
@@ -81,62 +161,43 @@ class MainActivity : AppCompatActivity() {
             bottomSheetDialog.show()
         }
 
-        // Practice card -> Opens Practice Quizzes on completed/active courses
+        // Practice card -> Opens Practice Menu Bottom Sheet Dialog matching reference UI
         findViewById<CardView>(R.id.card_practice_avrv)?.setOnClickListener {
-            val uid = auth.currentUser?.uid
-            if (uid != null) {
-                db.collection("userProgress")
-                    .whereEqualTo("uid", uid)
-                    .get()
-                    .addOnSuccessListener { docs ->
-                        var targetCourseId = "course_programming"
-                        val targetCourseTitle = "Programming Fundamentals"
-                        if (!docs.isEmpty) {
-                            for (doc in docs) {
-                                val completed = (doc.get("completedTopics") as? List<*>)?.size ?: 0
-                                if (completed > 0) {
-                                    targetCourseId = doc.getString("courseId") ?: "course_programming"
-                                    break
-                                }
-                            }
-                        }
-                        val intent = Intent(this, CourseDetailActivity::class.java).apply {
-                            putExtra("COURSE_ID", targetCourseId)
-                            putExtra("COURSE_TITLE", targetCourseTitle)
-                        }
-                        startActivity(intent)
-                    }
-                    .addOnFailureListener {
-                        val intent = Intent(this, CourseDetailActivity::class.java).apply {
-                            putExtra("COURSE_ID", "course_programming")
-                            putExtra("COURSE_TITLE", "Programming Fundamentals")
-                        }
-                        startActivity(intent)
-                    }
-            } else {
-                val intent = Intent(this, ExploreActivity::class.java)
-                startActivity(intent)
-            }
-        }
-    }
+            val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_practice_menu, findViewById(android.R.id.content), false)
+            val bottomSheetDialog = BottomSheetDialog(this)
+            bottomSheetDialog.setContentView(dialogView)
 
-    private fun setupCourseButtons() {
-        val courseMapping: Map<Int, Pair<String, String>> = mapOf(
-            R.id.button54 to Pair("course_networks", "Network Administration"),
-            R.id.button5313 to Pair("course_os", "Operating Systems"),
-            R.id.button9876 to Pair("course_os_unix", "Alternative Operating Systems"),
-            R.id.buttondrdfgs to Pair("course_cybersecurity", "Ethical Hacking"),
-            R.id.buttonsegs42 to Pair("course_programming", "Applications Development")
-        )
-
-        for ((btnId, courseData) in courseMapping) {
-            findViewById<Button>(btnId)?.setOnClickListener {
-                val intent = Intent(this, CourseDetailActivity::class.java).apply {
-                    putExtra("COURSE_ID", courseData.first)
-                    putExtra("COURSE_TITLE", courseData.second)
+            dialogView.findViewById<CardView>(R.id.card_practice_topic_1_avrv)?.setOnClickListener {
+                bottomSheetDialog.dismiss()
+                val intent = Intent(this, PracticeWorkoutActivity::class.java).apply {
+                    putExtra("TOPIC_TITLE", "Logic, Control Flow and Filtering")
                 }
                 startActivity(intent)
             }
+
+            dialogView.findViewById<CardView>(R.id.card_practice_topic_2_avrv)?.setOnClickListener {
+                bottomSheetDialog.dismiss()
+                val intent = Intent(this, PracticeWorkoutActivity::class.java).apply {
+                    putExtra("TOPIC_TITLE", "Introduction to Programming")
+                }
+                startActivity(intent)
+            }
+
+            dialogView.findViewById<Button>(R.id.btn_practice_activity_avrv)?.setOnClickListener {
+                bottomSheetDialog.dismiss()
+                startActivity(Intent(this, ExploreActivity::class.java))
+            }
+
+            dialogView.findViewById<Button>(R.id.btn_all_practice_avrv)?.setOnClickListener {
+                bottomSheetDialog.dismiss()
+                val intent = Intent(this, CourseDetailActivity::class.java).apply {
+                    putExtra("COURSE_ID", "course_programming")
+                    putExtra("COURSE_TITLE", "Programming Fundamentals")
+                }
+                startActivity(intent)
+            }
+
+            bottomSheetDialog.show()
         }
     }
 }

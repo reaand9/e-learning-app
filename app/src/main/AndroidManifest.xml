@@ -54,6 +54,14 @@
             android:exported="true"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".PracticeWorkoutActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".PracticeExerciseActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".QuizResultActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize" />
