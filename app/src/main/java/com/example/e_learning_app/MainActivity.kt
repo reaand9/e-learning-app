@@ -82,13 +82,42 @@ class MainActivity : AppCompatActivity() {
             bottomSheetDialog.show()
         }
 
-        // Practice card -> Opens Course Details for Programming Fundamentals
+        // Practice card -> Opens Practice Quizzes on completed/active courses
         findViewById<CardView>(R.id.card_practice_avrv)?.setOnClickListener {
-            val intent = Intent(this, CourseDetailActivity::class.java).apply {
-                putExtra("COURSE_ID", "course_programming")
-                putExtra("COURSE_TITLE", "Programming Fundamentals")
+            val uid = auth.currentUser?.uid
+            if (uid != null) {
+                db.collection("userProgress")
+                    .whereEqualTo("uid", uid)
+                    .get()
+                    .addOnSuccessListener { docs ->
+                        var targetCourseId = "course_programming"
+                        val targetCourseTitle = "Programming Fundamentals"
+                        if (!docs.isEmpty) {
+                            for (doc in docs) {
+                                val completed = (doc.get("completedTopics") as? List<*>)?.size ?: 0
+                                if (completed > 0) {
+                                    targetCourseId = doc.getString("courseId") ?: "course_programming"
+                                    break
+                                }
+                            }
+                        }
+                        val intent = Intent(this, CourseDetailActivity::class.java).apply {
+                            putExtra("COURSE_ID", targetCourseId)
+                            putExtra("COURSE_TITLE", targetCourseTitle)
+                        }
+                        startActivity(intent)
+                    }
+                    .addOnFailureListener {
+                        val intent = Intent(this, CourseDetailActivity::class.java).apply {
+                            putExtra("COURSE_ID", "course_programming")
+                            putExtra("COURSE_TITLE", "Programming Fundamentals")
+                        }
+                        startActivity(intent)
+                    }
+            } else {
+                val intent = Intent(this, ExploreActivity::class.java)
+                startActivity(intent)
             }
-            startActivity(intent)
         }
     }
 

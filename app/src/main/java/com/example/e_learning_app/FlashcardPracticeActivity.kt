@@ -4,6 +4,7 @@ import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
 import android.animation.ObjectAnimator
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
@@ -129,7 +130,7 @@ class FlashcardPracticeActivity : AppCompatActivity() {
         val scale = resources.displayMetrics.density
         cardContainer.cameraDistance = 8000 * scale
 
-        cardContainer.setOnClickListener {
+        val flipListener = View.OnClickListener {
             val flipOut = ObjectAnimator.ofFloat(cardContainer, "rotationY", 0f, 90f).apply { duration = 120 }
             val flipIn = ObjectAnimator.ofFloat(cardContainer, "rotationY", -90f, 0f).apply { duration = 120 }
 
@@ -150,6 +151,17 @@ class FlashcardPracticeActivity : AppCompatActivity() {
                 }
             })
             flipOut.start()
+        }
+
+        setClickListenersRecursive(cardContainer, flipListener)
+    }
+
+    private fun setClickListenersRecursive(view: View, listener: View.OnClickListener) {
+        view.setOnClickListener(listener)
+        if (view is android.view.ViewGroup) {
+            for (i in 0 until view.childCount) {
+                setClickListenersRecursive(view.getChildAt(i), listener)
+            }
         }
     }
 
