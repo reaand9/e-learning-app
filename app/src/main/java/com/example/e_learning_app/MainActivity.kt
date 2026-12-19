@@ -3,6 +3,7 @@ package com.example.e_learning_app
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
+import android.view.View
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -62,7 +63,7 @@ class MainActivity : AppCompatActivity() {
 
         for ((courseId, title, iconRes) in courses) {
             val card = CardView(this).apply {
-                layoutParams = LinearLayout.LayoutParams(320.dpToPx(), LinearLayout.LayoutParams.WRAP_CONTENT).apply {
+                layoutParams = LinearLayout.LayoutParams(300.dpToPx(), 380.dpToPx()).apply {
                     setMargins(0, 0, 20, 0)
                 }
                 radius = 24f
@@ -72,44 +73,54 @@ class MainActivity : AppCompatActivity() {
 
             val layout = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
-                setPadding(28, 28, 28, 28)
+                layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT)
+                setPadding(24, 24, 24, 24)
                 gravity = android.view.Gravity.CENTER_HORIZONTAL
             }
 
             val titleTv = TextView(this).apply {
                 text = title
-                textSize = 20f
+                textSize = 18f
                 setTextColor(getColor(R.color.text_primary))
                 typeface = ResourcesCompat.getFont(this@MainActivity, R.font.poppins_regular)
                 setTypeface(typeface, android.graphics.Typeface.BOLD)
                 gravity = android.view.Gravity.CENTER
+                maxLines = 2
+                ellipsize = android.text.TextUtils.TruncateAt.END
             }
 
             val subtitleTv = TextView(this).apply {
                 text = "Interactive Technology Course"
-                textSize = 13f
+                textSize = 12f
                 setTextColor(getColor(R.color.text_secondary))
                 typeface = ResourcesCompat.getFont(this@MainActivity, R.font.poppins_regular)
                 gravity = android.view.Gravity.CENTER
-                setPadding(0, 4, 0, 24)
+                setPadding(0, 2, 0, 16)
             }
 
             val iv = ImageView(this).apply {
                 setImageResource(iconRes)
-                layoutParams = LinearLayout.LayoutParams(130.dpToPx(), 130.dpToPx()).apply {
-                    setMargins(0, 10, 0, 24)
+                scaleType = ImageView.ScaleType.CENTER_INSIDE
+                layoutParams = LinearLayout.LayoutParams(100.dpToPx(), 100.dpToPx()).apply {
+                    setMargins(0, 10, 0, 16)
+                    gravity = android.view.Gravity.CENTER
                 }
+            }
+
+            // Spacer to push button down
+            val spacer = View(this).apply {
+                layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f)
             }
 
             val btn = androidx.appcompat.widget.AppCompatButton(this).apply {
                 text = "Continue Learning"
-                textSize = 15f
+                textSize = 14f
                 setTextColor(getColor(R.color.black))
                 background = androidx.core.content.ContextCompat.getDrawable(this@MainActivity, R.drawable.bg_primary_button_vibrant)
                 typeface = ResourcesCompat.getFont(this@MainActivity, R.font.poppins_regular)
                 setTypeface(typeface, android.graphics.Typeface.BOLD)
                 isAllCaps = false
-                layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 52.dpToPx())
+                layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 48.dpToPx())
                 setOnClickListener {
                     val intent = Intent(this@MainActivity, CourseDetailActivity::class.java).apply {
                         putExtra("COURSE_ID", courseId)
@@ -122,6 +133,7 @@ class MainActivity : AppCompatActivity() {
             layout.addView(titleTv)
             layout.addView(subtitleTv)
             layout.addView(iv)
+            layout.addView(spacer)
             layout.addView(btn)
             card.addView(layout)
             container?.addView(card)
