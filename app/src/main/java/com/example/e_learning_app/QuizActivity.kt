@@ -192,11 +192,11 @@ class QuizActivity : AppCompatActivity() {
 
         cardExp.visibility = View.VISIBLE
         if (isCorrect) {
-            tvTitle.text = "Correct! 🎉"
+            tvTitle.text = "Correct!"
             tvTitle.setTextColor(getColor(R.color.primary_green_dark))
             cardExp.setCardBackgroundColor(getColor(R.color.growth_green))
         } else {
-            tvTitle.text = "Incorrect ❌"
+            tvTitle.text = "Incorrect"
             tvTitle.setTextColor(getColor(android.R.color.holo_red_dark))
             cardExp.setCardBackgroundColor(getColor(R.color.input_background))
         }
@@ -204,7 +204,7 @@ class QuizActivity : AppCompatActivity() {
         tvText.text = if (q.explanation.isNotEmpty()) q.explanation else "Correct answer: ${q.options[q.correctAnswerIndex]}"
 
         val btnAction = findViewById<Button>(R.id.btn_action_quiz_avrv)
-        btnAction.text = if (currentQuestionIndex < questions.size - 1) "Next Question ➔" else "Finish Quiz ➔"
+        btnAction.text = if (currentQuestionIndex < questions.size - 1) "Next Question" else "Finish Quiz"
     }
 
     private fun nextQuestion() {

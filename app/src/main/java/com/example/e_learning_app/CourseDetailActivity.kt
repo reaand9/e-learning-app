@@ -219,9 +219,9 @@ class CourseDetailActivity : AppCompatActivity() {
 
         val statusTv = TextView(this).apply {
             text = when {
-                isCompleted -> "Completed ✓"
-                isUnlocked -> "Start ➔"
-                else -> "Locked 🔒"
+                isCompleted -> "Completed"
+                isUnlocked -> "Start"
+                else -> "Locked"
             }
             textSize = 13f
             setTextColor(getColor(when {

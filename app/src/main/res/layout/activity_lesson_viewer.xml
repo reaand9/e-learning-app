@@ -74,7 +74,7 @@
                 android:layout_marginTop="4dp"
                 android:layout_marginBottom="16dp"
                 android:fontFamily="@font/poppins_regular"
-                android:text="⏱️ Estimated 5-10 minutes read"
+                android:text="Estimated 5-10 minutes read"
                 android:textColor="@color/text_secondary"
                 android:textSize="13sp" />
 
@@ -97,7 +97,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/poppins_regular"
-                        android:text="🎯 Learning Objectives"
+                        android:text="Learning Objectives"
                         android:textColor="@color/primary_green_dark"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -164,7 +164,7 @@
             android:layout_height="52dp"
             android:background="@drawable/bg_primary_button_vibrant"
             android:fontFamily="@font/poppins_regular"
-            android:text="Complete &amp; Take Quiz ➔"
+            android:text="Complete &amp; Take Quiz"
             android:textAllCaps="false"
             android:textColor="@color/black"
             android:textSize="16sp"

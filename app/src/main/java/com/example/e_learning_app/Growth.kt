@@ -3,7 +3,6 @@ package com.example.e_learning_app
 import android.content.Intent
 import android.os.Bundle
 import android.widget.LinearLayout
-import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -33,10 +32,17 @@ class Growth : AppCompatActivity() {
 
     private fun setupNavigation() {
         val navHome = findViewById<LinearLayout>(R.id.nav_home_avrv)
+        val navExplore = findViewById<LinearLayout>(R.id.nav_explore_avrv)
         val navSettings = findViewById<LinearLayout>(R.id.nav_settings_avrv)
 
         navHome?.setOnClickListener {
             startActivity(Intent(this, MainActivity::class.java))
+            overridePendingTransition(0, 0)
+            finish()
+        }
+
+        navExplore?.setOnClickListener {
+            startActivity(Intent(this, ExploreActivity::class.java))
             overridePendingTransition(0, 0)
             finish()
         }
@@ -55,7 +61,6 @@ class Growth : AppCompatActivity() {
             .addOnSuccessListener { doc ->
                 if (doc.exists()) {
                     val streak = doc.getLong("currentStreak")?.toInt() ?: 0
-                    // UI streak display elements if present in activity_growth.xml
                 }
             }
     }

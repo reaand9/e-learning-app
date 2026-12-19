@@ -199,7 +199,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/poppins_regular"
-                        android:text="Correct! 🎉"
+                        android:text="Correct!"
                         android:textColor="@color/primary_green_dark"
                         android:textSize="15sp"
                         android:textStyle="bold" />

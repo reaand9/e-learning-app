@@ -41,13 +41,13 @@ class QuizResultActivity : AppCompatActivity() {
         tvFraction.text = "$score / $total Questions Correct"
 
         if (passed) {
-            tvStatus.text = "Quiz Passed! 🎉"
+            tvStatus.text = "Quiz Passed!"
             tvStatus.setTextColor(getColor(R.color.primary_green_dark))
             tvSubtitle.text = "Great job mastering $topicTitle!"
-            btnAction.text = "Continue Learning ➔"
+            btnAction.text = "Continue Learning"
             imgBadge.setImageResource(R.drawable.circlestar)
         } else {
-            tvStatus.text = "Keep Practicing! 💪"
+            tvStatus.text = "Keep Practicing!"
             tvStatus.setTextColor(getColor(R.color.text_primary))
             tvSubtitle.text = "You need 70% to pass this quiz. Review the lesson and try again!"
             btnAction.text = "Review & Retake Quiz"
