@@ -37,7 +37,6 @@ class SettingsActivity : AppCompatActivity() {
     private fun setupNavigation() {
         val navHome = findViewById<LinearLayout>(R.id.nav_home_avrv)
         val navExplore = findViewById<LinearLayout>(R.id.nav_explore_avrv)
-        val navGrowth = findViewById<LinearLayout>(R.id.nav_growth_avrv)
 
         navHome.setOnClickListener {
             startActivity(Intent(this, MainActivity::class.java))
@@ -47,12 +46,6 @@ class SettingsActivity : AppCompatActivity() {
 
         navExplore.setOnClickListener {
             startActivity(Intent(this, ExploreActivity::class.java))
-            overridePendingTransition(0, 0)
-            finish()
-        }
-
-        navGrowth.setOnClickListener {
-            startActivity(Intent(this, Growth::class.java))
             overridePendingTransition(0, 0)
             finish()
         }

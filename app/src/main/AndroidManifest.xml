@@ -26,10 +26,6 @@
             android:exported="true"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".Growth"
-            android:exported="true"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
             android:name=".signup"
             android:exported="true"
             android:windowSoftInputMode="adjustResize" />
