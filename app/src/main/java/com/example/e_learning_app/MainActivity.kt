@@ -6,10 +6,16 @@ import android.widget.Button
 import android.widget.LinearLayout
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.cardview.widget.CardView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 
 class MainActivity : AppCompatActivity() {
+
+    private val db = FirebaseFirestore.getInstance()
+    private val auth = FirebaseAuth.getInstance()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -24,6 +30,8 @@ class MainActivity : AppCompatActivity() {
 
         setupNavigation()
         setupCourseButtons()
+        setupInteractiveCards()
+        loadDynamicProgress()
     }
 
     private fun setupNavigation() {
@@ -38,6 +46,22 @@ class MainActivity : AppCompatActivity() {
         navSettings?.setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
             overridePendingTransition(0, 0)
+        }
+    }
+
+    private fun setupInteractiveCards() {
+        // Flashcards card -> Opens Explore / Catalog
+        findViewById<CardView>(R.id.card_flashcards_avrv)?.setOnClickListener {
+            startActivity(Intent(this, ExploreActivity::class.java))
+        }
+
+        // Practice card -> Opens Course Details for Programming Fundamentals
+        findViewById<CardView>(R.id.card_practice_avrv)?.setOnClickListener {
+            val intent = Intent(this, CourseDetailActivity::class.java).apply {
+                putExtra("COURSE_ID", "course_programming")
+                putExtra("COURSE_TITLE", "Programming Fundamentals")
+            }
+            startActivity(intent)
         }
     }
 
@@ -58,6 +82,31 @@ class MainActivity : AppCompatActivity() {
                 }
                 startActivity(intent)
             }
+        }
+    }
+
+    private fun loadDynamicProgress() {
+        val uid = auth.currentUser?.uid ?: return
+        val courseMapping = mapOf(
+            R.id.button54 to "course_networks",
+            R.id.button5313 to "course_os",
+            R.id.button9876 to "course_os_unix",
+            R.id.buttondrdfgs to "course_cybersecurity",
+            R.id.buttonsegs42 to "course_programming"
+        )
+
+        for ((btnId, courseId) in courseMapping) {
+            db.collection("userProgress").document("${uid}_${courseId}").get()
+                .addOnSuccessListener { doc ->
+                    if (doc.exists()) {
+                        val completed = (doc.get("completedTopics") as? List<*>)?.size ?: 0
+                        val percent = (completed * 100) / 5
+                        val btn = findViewById<Button>(btnId)
+                        if (btn != null && percent > 0) {
+                            btn.text = "Continue Learning ($percent% Complete)"
+                        }
+                    }
+                }
         }
     }
 }

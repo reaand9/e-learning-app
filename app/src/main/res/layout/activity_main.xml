@@ -402,11 +402,15 @@
                     android:orientation="horizontal">
 
                     <androidx.cardview.widget.CardView
+                        android:id="@+id/card_flashcards_avrv"
                         android:layout_width="190dp"
                         android:layout_height="160dp"
                         android:layout_gravity="center"
                         android:layout_marginRight="8dp"
-                        app:cardCornerRadius="10dp">
+                        app:cardCornerRadius="10dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:background="?attr/selectableItemBackground">
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -443,11 +447,15 @@
                     </androidx.cardview.widget.CardView>
 
                     <androidx.cardview.widget.CardView
+                        android:id="@+id/card_practice_avrv"
                         android:layout_width="190dp"
                         android:layout_height="160dp"
                         android:layout_gravity="center"
                         android:layout_marginLeft="8dp"
-                        app:cardCornerRadius="10dp">
+                        app:cardCornerRadius="10dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:background="?attr/selectableItemBackground">
 
                         <LinearLayout
                             android:layout_width="match_parent"
