@@ -2,6 +2,7 @@ package com.example.e_learning_app
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.LayoutInflater
 import android.widget.Button
 import android.widget.LinearLayout
 import androidx.activity.enableEdgeToEdge
@@ -9,6 +10,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.cardview.widget.CardView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 
@@ -50,9 +52,34 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupInteractiveCards() {
-        // Flashcards card -> Opens Explore / Catalog
+        // Flashcards card -> Opens Flashcards Bottom Sheet Dialog matching reference UI
         findViewById<CardView>(R.id.card_flashcards_avrv)?.setOnClickListener {
-            startActivity(Intent(this, ExploreActivity::class.java))
+            val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_flashcards_menu, findViewById(android.R.id.content), false)
+            val bottomSheetDialog = BottomSheetDialog(this)
+            bottomSheetDialog.setContentView(dialogView)
+
+            dialogView.findViewById<CardView>(R.id.card_deck_1_avrv)?.setOnClickListener {
+                bottomSheetDialog.dismiss()
+                val intent = Intent(this, FlashcardPracticeActivity::class.java).apply {
+                    putExtra("DECK_TITLE", "Programming Algorithms")
+                }
+                startActivity(intent)
+            }
+
+            dialogView.findViewById<CardView>(R.id.card_deck_2_avrv)?.setOnClickListener {
+                bottomSheetDialog.dismiss()
+                val intent = Intent(this, FlashcardPracticeActivity::class.java).apply {
+                    putExtra("DECK_TITLE", "Network Protocols & Subnetting")
+                }
+                startActivity(intent)
+            }
+
+            dialogView.findViewById<Button>(R.id.btn_my_activity_avrv)?.setOnClickListener {
+                bottomSheetDialog.dismiss()
+                startActivity(Intent(this, ExploreActivity::class.java))
+            }
+
+            bottomSheetDialog.show()
         }
 
         // Practice card -> Opens Course Details for Programming Fundamentals
