@@ -2,4 +2,14 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="app_background">#F2F0EF</color>
+    <color name="growth_green">#90FDDC</color>
+    <color name="primary_green">#2CE080</color>
+    <color name="primary_green_light">#8CF3C2</color>
+    <color name="primary_green_dark">#0F603A</color>
+    <color name="text_primary">#1A1D1E</color>
+    <color name="text_secondary">#7A7E83</color>
+    <color name="input_background">#EBE8E5</color>
+    <color name="input_hint">#8E949A</color>
+    <color name="link_blue">#3877F6</color>
 </resources>

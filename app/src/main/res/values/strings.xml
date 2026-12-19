@@ -1,3 +1,17 @@
 <resources>
     <string name="app_name">E-Learning-App</string>
+    <string name="create_an_account">Create an account</string>
+    <string name="welcome_back">Welcome Back</string>
+    <string name="full_name">Full Name</string>
+    <string name="email_address">Email address</string>
+    <string name="contact_number">Contact Number</string>
+    <string name="password">Password</string>
+    <string name="confirm_password">Confirm Password</string>
+    <string name="create_account">Create Account</string>
+    <string name="next">Next</string>
+    <string name="or_connect_with">or connect with</string>
+    <string name="terms_disclaimer">By continuing you accept our Terms of Use, our Privacy Policy and that your data is stored in the USA.</string>
+    <string name="log_in">Log In</string>
+    <string name="sign_up">Sign Up</string>
+    <string name="language_en">EN</string>
 </resources>
