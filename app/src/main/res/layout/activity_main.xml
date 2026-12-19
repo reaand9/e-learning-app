@@ -502,6 +502,7 @@
                 android:padding="65dp">
 
                 <LinearLayout
+                    android:id="@+id/nav_home_avrv"
                     android:layout_width="100dp"
                     android:layout_height="65dp"
                     android:layout_gravity="center"
@@ -529,6 +530,7 @@
                 </LinearLayout>
 
                 <LinearLayout
+                    android:id="@+id/nav_growth_avrv"
                     android:layout_width="100dp"
                     android:layout_height="65dp"
                     android:layout_gravity="center"
@@ -556,6 +558,7 @@
                 </LinearLayout>
 
                 <LinearLayout
+                    android:id="@+id/nav_settings_avrv"
                     android:layout_width="100dp"
                     android:layout_height="65dp"
                     android:layout_gravity="center"

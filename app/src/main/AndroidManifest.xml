@@ -22,10 +22,6 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".Virador_HandsOn"
-            android:exported="true"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
             android:name=".HomePage"
             android:exported="true"
             android:windowSoftInputMode="adjustResize" />
@@ -34,19 +30,35 @@
             android:exported="true"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".Display"
-            android:exported="true"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".PostTemplate"
-            android:exported="true"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
             android:name=".signup"
             android:exported="true"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".login"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ExploreActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".CourseDetailActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".LessonViewerActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".QuizActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".QuizResultActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize" />
     </application>
