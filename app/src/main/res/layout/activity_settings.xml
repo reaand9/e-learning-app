@@ -39,12 +39,16 @@
 
                 <!-- User Profile Header Card -->
                 <androidx.cardview.widget.CardView
+                    android:id="@+id/card_profile_avrv"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="20dp"
                     app:cardBackgroundColor="@color/white"
                     app:cardCornerRadius="16dp"
-                    app:cardElevation="1dp">
+                    app:cardElevation="1dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:background="?attr/selectableItemBackground">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -54,6 +58,7 @@
                         android:padding="16dp">
 
                         <ImageView
+                            android:id="@+id/img_profile_avrv"
                             android:layout_width="54dp"
                             android:layout_height="54dp"
                             android:src="@drawable/ic_person"

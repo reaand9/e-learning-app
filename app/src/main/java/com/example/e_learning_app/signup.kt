@@ -149,8 +149,10 @@ class signup : AppCompatActivity() {
 
                     val userMap = mapOf(
                         "fullname_avrv" to fullname,
+                        "firstName" to fullname.substringBefore(" "),
                         "contact_avrv" to contact,
                         "email_avrv" to email,
+                        "profilePicture" to "default",
                         "role" to "User"
                     )
 

@@ -1,13 +1,16 @@
 package com.example.e_learning_app
 
+import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
+import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.cardview.widget.CardView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.firebase.auth.FirebaseAuth
@@ -31,6 +34,7 @@ class SettingsActivity : AppCompatActivity() {
 
         setupNavigation()
         loadUserProfile()
+        setupProfileCustomization()
         setupLogout()
     }
 
@@ -69,6 +73,44 @@ class SettingsActivity : AppCompatActivity() {
                         }
                     }
                 }
+        }
+    }
+
+    private fun setupProfileCustomization() {
+        val cardProfile = findViewById<CardView>(R.id.card_profile_avrv)
+        cardProfile.setOnClickListener {
+            val user = auth.currentUser ?: return@setOnClickListener
+            val uid = user.uid
+
+            val input = EditText(this).apply {
+                hint = "Enter your full name"
+                setPadding(40, 30, 40, 30)
+            }
+
+            AlertDialog.Builder(this)
+                .setTitle("Edit Profile Name")
+                .setView(input)
+                .setPositiveButton("Save") { _, _ ->
+                    val newName = input.text.toString().trim()
+                    if (newName.isNotEmpty()) {
+                        db.collection("tbl_users").document(uid)
+                            .update(
+                                mapOf(
+                                    "fullname_avrv" to newName,
+                                    "firstName" to newName.substringBefore(" ")
+                                )
+                            )
+                            .addOnSuccessListener {
+                                Toast.makeText(this, "Profile updated successfully!", Toast.LENGTH_SHORT).show()
+                                loadUserProfile()
+                            }
+                            .addOnFailureListener { e ->
+                                Toast.makeText(this, "Update failed: ${e.message}", Toast.LENGTH_SHORT).show()
+                            }
+                    }
+                }
+                .setNegativeButton("Cancel", null)
+                .show()
         }
     }
 
