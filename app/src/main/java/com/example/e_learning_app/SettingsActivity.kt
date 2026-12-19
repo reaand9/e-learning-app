@@ -3,6 +3,7 @@ package com.example.e_learning_app
 import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
+import android.view.LayoutInflater
 import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
@@ -10,9 +11,9 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.cardview.widget.CardView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 
@@ -58,11 +59,14 @@ class SettingsActivity : AppCompatActivity() {
 
     private fun loadUserProfile() {
         val tvName = findViewById<TextView>(R.id.tv_profile_name_avrv)
-        val tvEmail = findViewById<TextView>(R.id.tv_profile_email_avrv)
+        val tvHandle = findViewById<TextView>(R.id.tv_profile_handle_avrv)
 
         val user = auth.currentUser
         if (user != null) {
-            tvEmail.text = user.email ?: "No Email"
+            val email = user.email ?: "student@email.com"
+            val handle = "@${email.substringBefore("@")}"
+            tvHandle.text = handle
+
             val uid = user.uid
 
             db.collection("tbl_users").document(uid).get()
@@ -78,21 +82,38 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     private fun setupProfileCustomization() {
-        val cardProfile = findViewById<CardView>(R.id.card_profile_avrv)
-        cardProfile.setOnClickListener {
-            val options = arrayOf("Take a photo", "Choose a photo", "Edit Profile Name", "Cancel")
+        val cardProfile = findViewById<LinearLayout>(R.id.card_profile_avrv)
+        val btnShare = findViewById<Button>(R.id.btn_share_avrv)
 
-            AlertDialog.Builder(this)
-                .setTitle("Profile Picture & Details")
-                .setItems(options) { dialog, which ->
-                    when (which) {
-                        0 -> Toast.makeText(this, "Camera capture feature selected", Toast.LENGTH_SHORT).show()
-                        1 -> Toast.makeText(this, "Photo gallery selection feature selected", Toast.LENGTH_SHORT).show()
-                        2 -> showEditNameDialog()
-                        3 -> dialog.dismiss()
-                    }
-                }
-                .show()
+        btnShare.setOnClickListener {
+            val shareIntent = Intent().apply {
+                action = Intent.ACTION_SEND
+                putExtra(Intent.EXTRA_TEXT, "Check out my progress on E-Learning App!")
+                type = "text/plain"
+            }
+            startActivity(Intent.createChooser(shareIntent, "Share via"))
+        }
+
+        cardProfile.setOnClickListener {
+            val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_photo_picker, findViewById(android.R.id.content), false)
+            val bottomSheetDialog = BottomSheetDialog(this)
+            bottomSheetDialog.setContentView(dialogView)
+
+            dialogView.findViewById<Button>(R.id.btn_take_photo_avrv)?.setOnClickListener {
+                Toast.makeText(this, "Take a photo action selected", Toast.LENGTH_SHORT).show()
+                bottomSheetDialog.dismiss()
+            }
+
+            dialogView.findViewById<Button>(R.id.btn_choose_photo_avrv)?.setOnClickListener {
+                Toast.makeText(this, "Choose a photo action selected", Toast.LENGTH_SHORT).show()
+                bottomSheetDialog.dismiss()
+            }
+
+            dialogView.findViewById<Button>(R.id.btn_cancel_photo_avrv)?.setOnClickListener {
+                bottomSheetDialog.dismiss()
+            }
+
+            bottomSheetDialog.show()
         }
     }
 
