@@ -45,7 +45,7 @@ class SettingsActivity : AppCompatActivity() {
         val navExplore = findViewById<LinearLayout>(R.id.nav_explore_avrv)
 
         navHome.setOnClickListener {
-            startActivity(Intent(this, MainActivity::class.java))
+            startActivity(Intent(this, HomePage::class.java))
             overridePendingTransition(0, 0)
             finish()
         }

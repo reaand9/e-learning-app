@@ -3,7 +3,6 @@ package com.example.e_learning_app
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
-import android.view.View
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -65,11 +64,9 @@ class HomePage : AppCompatActivity() {
                     if (doc.exists()) {
                         val name = doc.getString("firstName") ?: doc.getString("fullname_avrv")?.substringBefore(" ") ?: "Student"
                         val streak = doc.getLong("currentStreak")?.toInt() ?: 1
-                        val xp = doc.getLong("xpPoints")?.toInt() ?: 1250
 
-                        findViewById<TextView>(R.id.tv_user_greeting_avrv)?.text = "Welcome back, $name! 👋"
+                        findViewById<TextView>(R.id.tv_user_greeting_avrv)?.text = "Welcome back, $name!"
                         findViewById<TextView>(R.id.tv_streak_days_avrv)?.text = "$streak Day Streak"
-                        findViewById<TextView>(R.id.tv_xp_points_avrv)?.text = "$xp XP"
                     }
                 }
         }
@@ -99,16 +96,16 @@ class HomePage : AppCompatActivity() {
         container?.removeAllViews()
 
         val courses = listOf(
-            Triple("course_networks", "Network Administration", R.drawable.diagram),
-            Triple("course_os", "Operating Systems", R.drawable.brain),
-            Triple("course_os_unix", "Alternative Operating Systems", R.drawable.compass),
-            Triple("course_cybersecurity", "Ethical Hacking", R.drawable.ic_lock),
-            Triple("course_programming", "Applications Development", R.drawable.chat)
+            Triple("course_networks", "Network Administration", R.drawable.networkadministration),
+            Triple("course_os", "Operating Systems", R.drawable.operatingsystems),
+            Triple("course_db", "Database Management", R.drawable.database),
+            Triple("course_cybersecurity", "Ethical Hacking", R.drawable.ethicalhacking),
+            Triple("course_programming", "Applications Development", R.drawable.applicationdevelopment)
         )
 
         for ((courseId, title, iconRes) in courses) {
             val card = CardView(this).apply {
-                layoutParams = LinearLayout.LayoutParams(280.dpToPx(), 360.dpToPx()).apply {
+                layoutParams = LinearLayout.LayoutParams(280.dpToPx(), LinearLayout.LayoutParams.WRAP_CONTENT).apply {
                     setMargins(0, 0, 18, 0)
                 }
                 radius = 24f
@@ -118,8 +115,8 @@ class HomePage : AppCompatActivity() {
 
             val layout = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
-                layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT)
-                setPadding(24, 24, 24, 24)
+                layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+                setPadding(20, 20, 20, 20)
                 gravity = android.view.Gravity.CENTER_HORIZONTAL
             }
 
@@ -140,31 +137,35 @@ class HomePage : AppCompatActivity() {
                 setTextColor(getColor(R.color.text_secondary))
                 typeface = ResourcesCompat.getFont(this@HomePage, R.font.poppins_regular)
                 gravity = android.view.Gravity.CENTER
-                setPadding(0, 2, 0, 14)
+                setPadding(0, 2, 0, 10)
+            }
+
+            // Image Card Container for Rounded Image Corners
+            val imageCard = CardView(this).apply {
+                radius = 16f
+                cardElevation = 0f
+                setCardBackgroundColor(getColor(R.color.white))
+                layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 150.dpToPx()).apply {
+                    setMargins(0, 4, 0, 14)
+                }
             }
 
             val iv = ImageView(this).apply {
                 setImageResource(iconRes)
-                scaleType = ImageView.ScaleType.CENTER_INSIDE
-                layoutParams = LinearLayout.LayoutParams(90.dpToPx(), 90.dpToPx()).apply {
-                    setMargins(0, 8, 0, 14)
-                    gravity = android.view.Gravity.CENTER
-                }
+                scaleType = ImageView.ScaleType.CENTER_CROP
+                layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT)
             }
-
-            val spacer = View(this).apply {
-                layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f)
-            }
+            imageCard.addView(iv)
 
             val btn = androidx.appcompat.widget.AppCompatButton(this).apply {
                 text = "Continue Learning"
-                textSize = 13f
+                textSize = 14f
                 setTextColor(getColor(R.color.black))
                 background = androidx.core.content.ContextCompat.getDrawable(this@HomePage, R.drawable.bg_primary_button_vibrant)
                 typeface = ResourcesCompat.getFont(this@HomePage, R.font.poppins_regular)
                 setTypeface(typeface, android.graphics.Typeface.BOLD)
                 isAllCaps = false
-                layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 44.dpToPx())
+                layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 48.dpToPx())
                 setOnClickListener {
                     val intent = Intent(this@HomePage, CourseDetailActivity::class.java).apply {
                         putExtra("COURSE_ID", courseId)
@@ -176,8 +177,7 @@ class HomePage : AppCompatActivity() {
 
             layout.addView(titleTv)
             layout.addView(subtitleTv)
-            layout.addView(iv)
-            layout.addView(spacer)
+            layout.addView(imageCard)
             layout.addView(btn)
             card.addView(layout)
             container?.addView(card)
