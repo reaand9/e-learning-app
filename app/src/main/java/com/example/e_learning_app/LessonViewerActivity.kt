@@ -2,11 +2,15 @@ package com.example.e_learning_app
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
+import android.webkit.WebChromeClient
+import android.webkit.WebView
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.cardview.widget.CardView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.firebase.firestore.FirebaseFirestore
@@ -17,6 +21,7 @@ class LessonViewerActivity : AppCompatActivity() {
     private var courseId: String = ""
     private var topicId: String = ""
     private var topicTitle: String = ""
+    private var lessonId: String = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -32,6 +37,7 @@ class LessonViewerActivity : AppCompatActivity() {
         courseId = intent.getStringExtra("COURSE_ID") ?: ""
         topicId = intent.getStringExtra("TOPIC_ID") ?: ""
         topicTitle = intent.getStringExtra("TOPIC_TITLE") ?: "Topic Lesson"
+        lessonId = intent.getStringExtra("LESSON_ID") ?: ""
 
         findViewById<ImageView>(R.id.btn_back_avrv).setOnClickListener { finish() }
         findViewById<TextView>(R.id.tv_header_topic_title_avrv).text = topicTitle
@@ -52,10 +58,29 @@ class LessonViewerActivity : AppCompatActivity() {
     private fun loadLessonContent() {
         val tvObjectives = findViewById<TextView>(R.id.tv_lesson_objectives_avrv)
         val tvContent = findViewById<TextView>(R.id.tv_lesson_content_avrv)
+        val tvDifficulty = findViewById<TextView>(R.id.tv_lesson_difficulty_tag_avrv)
+        val tvDuration = findViewById<TextView>(R.id.tv_lesson_duration_avrv)
+        val cardMedia = findViewById<CardView>(R.id.card_media_container_avrv)
+        val webVideo = findViewById<WebView>(R.id.web_video_player_avrv)
 
-        db.collection("topics").document(topicId).get()
+        val docRef = if (lessonId.isNotEmpty()) {
+            db.collection("tbl_modules").document(lessonId)
+        } else {
+            db.collection("topics").document(topicId)
+        }
+
+        docRef.get()
             .addOnSuccessListener { doc ->
                 if (doc.exists()) {
+                    val title = doc.getString("title") ?: topicTitle
+                    findViewById<TextView>(R.id.tv_header_topic_title_avrv).text = title
+                    findViewById<TextView>(R.id.tv_lesson_title_avrv).text = title
+
+                    val difficulty = doc.getString("difficulty_level") ?: "Easy"
+                    val duration = doc.getLong("estimated_duration")?.toInt() ?: 10
+                    tvDifficulty.text = difficulty.uppercase()
+                    tvDuration.text = "Estimated $duration minutes read"
+
                     val objectives = (doc.get("learningObjectives") as? List<*>)?.joinToString("\n• ", "• ")
                     if (!objectives.isNullOrEmpty()) {
                         tvObjectives.text = objectives
@@ -64,8 +89,21 @@ class LessonViewerActivity : AppCompatActivity() {
                     val mainText = doc.getString("lessonText")
                     if (!mainText.isNullOrEmpty()) {
                         tvContent.text = mainText
-                        return@addOnSuccessListener
                     }
+
+                    val mediaUrl = doc.getString("media_url")
+                    val contentType = doc.getString("content_type")
+
+                    if (!mediaUrl.isNullOrEmpty() && (contentType == "video" || mediaUrl.contains("http"))) {
+                        cardMedia.visibility = View.VISIBLE
+                        webVideo.settings.javaScriptEnabled = true
+                        webVideo.webChromeClient = WebChromeClient()
+                        val html = "<html><body style='margin:0;padding:0;'><iframe width='100%' height='100%' src='$mediaUrl' frameborder='0' allowfullscreen></iframe></body></html>"
+                        webVideo.loadData(html, "text/html", "utf-8")
+                    } else {
+                        cardMedia.visibility = View.GONE
+                    }
+                    return@addOnSuccessListener
                 }
                 showFallbackLesson(tvObjectives, tvContent)
             }

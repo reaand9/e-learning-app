@@ -42,17 +42,58 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:layout_marginBottom="16dp"
+                    android:layout_marginBottom="12dp"
                     android:fontFamily="@font/poppins_regular"
-                    android:text="Browse technology courses &amp; tracks"
+                    android:text="Browse technology courses &amp; 70+ modules"
                     android:textColor="@color/text_secondary"
                     android:textSize="14sp" />
+
+                <!-- Search Input Bar -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginBottom="16dp"
+                    app:cardBackgroundColor="@color/white"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="14dp"
+                        android:paddingEnd="14dp">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/compass"
+                            app:tint="@color/text_secondary"
+                            android:contentDescription="Search Icon" />
+
+                        <EditText
+                            android:id="@+id/et_search_avrv"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@null"
+                            android:fontFamily="@font/poppins_regular"
+                            android:hint="Search 70+ modules by title or category..."
+                            android:imeOptions="actionSearch"
+                            android:inputType="text"
+                            android:paddingStart="10dp"
+                            android:paddingEnd="10dp"
+                            android:textColor="@color/text_primary"
+                            android:textColorHint="@color/input_hint"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
 
                 <!-- Categories Row -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="4dp"
                     android:layout_marginBottom="10dp"
                     android:fontFamily="@font/poppins_regular"
                     android:text="Popular Topics"
@@ -95,9 +136,9 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="10dp"
                                 android:fontFamily="@font/poppins_regular"
-                                android:text="Programming"
+                                android:text="Software Eng"
                                 android:textColor="@color/text_primary"
-                                android:textSize="13sp"
+                                android:textSize="12sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
                     </androidx.cardview.widget.CardView>
@@ -131,9 +172,9 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="10dp"
                                 android:fontFamily="@font/poppins_regular"
-                                android:text="Databases"
+                                android:text="Data Eng"
                                 android:textColor="@color/text_primary"
-                                android:textSize="13sp"
+                                android:textSize="12sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
                     </androidx.cardview.widget.CardView>
@@ -169,7 +210,7 @@
                                 android:fontFamily="@font/poppins_regular"
                                 android:text="Networks"
                                 android:textColor="@color/text_primary"
-                                android:textSize="13sp"
+                                android:textSize="12sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
                     </androidx.cardview.widget.CardView>
@@ -205,7 +246,7 @@
                                 android:fontFamily="@font/poppins_regular"
                                 android:text="Security"
                                 android:textColor="@color/text_primary"
-                                android:textSize="13sp"
+                                android:textSize="12sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
                     </androidx.cardview.widget.CardView>
@@ -213,12 +254,13 @@
 
                 <!-- All Courses Header -->
                 <TextView
+                    android:id="@+id/tv_results_count_avrv"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"
                     android:layout_marginBottom="12dp"
                     android:fontFamily="@font/poppins_regular"
-                    android:text="Available Courses"
+                    android:text="Available Courses &amp; Modules"
                     android:textColor="@color/text_primary"
                     android:textSize="18sp"
                     android:textStyle="bold" />

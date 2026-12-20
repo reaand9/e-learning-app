@@ -15,8 +15,13 @@ import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 
 class MainActivity : AppCompatActivity() {
+
+    private val auth = FirebaseAuth.getInstance()
+    private val db = FirebaseFirestore.getInstance()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -30,8 +35,44 @@ class MainActivity : AppCompatActivity() {
         }
 
         setupNavigation()
+        loadLiveUserData()
         loadHorizontalCourses()
         setupInteractiveCards()
+        setupAchievementsDialogLauncher()
+    }
+
+    private fun loadLiveUserData() {
+        val uid = auth.currentUser?.uid ?: return
+
+        db.collection("tbl_users").document(uid).get()
+            .addOnSuccessListener { doc ->
+                if (doc.exists()) {
+                    val streak = doc.getLong("currentStreak")?.toInt() ?: 1
+                    val xp = doc.getLong("xpPoints")?.toInt() ?: 1250
+
+                    findViewById<TextView>(R.id.textView42efs)?.text = streak.toString()
+                    findViewById<TextView>(R.id.textView4)?.text = xp.toString()
+                }
+            }
+    }
+
+    private fun setupAchievementsDialogLauncher() {
+        val topStatsLayout = findViewById<LinearLayout>(R.id.avrv_linear_parent)
+        topStatsLayout?.setOnClickListener {
+            showAchievementsDialog()
+        }
+    }
+
+    private fun showAchievementsDialog() {
+        val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_achievements, findViewById(android.R.id.content), false)
+        val bottomSheetDialog = BottomSheetDialog(this)
+        bottomSheetDialog.setContentView(dialogView)
+
+        dialogView.findViewById<Button>(R.id.btn_close_achievements)?.setOnClickListener {
+            bottomSheetDialog.dismiss()
+        }
+
+        bottomSheetDialog.show()
     }
 
     private fun setupNavigation() {
@@ -107,7 +148,6 @@ class MainActivity : AppCompatActivity() {
                 }
             }
 
-            // Spacer to push button down
             val spacer = View(this).apply {
                 layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f)
             }
@@ -173,7 +213,7 @@ class MainActivity : AppCompatActivity() {
             bottomSheetDialog.show()
         }
 
-        // Practice card -> Opens Practice Menu Bottom Sheet Dialog matching reference UI
+        // Practice card -> Opens Practice Menu Bottom Sheet Dialog
         findViewById<CardView>(R.id.card_practice_avrv)?.setOnClickListener {
             val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_practice_menu, findViewById(android.R.id.content), false)
             val bottomSheetDialog = BottomSheetDialog(this)

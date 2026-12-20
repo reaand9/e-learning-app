@@ -53,7 +53,6 @@ class SettingsActivity : AppCompatActivity() {
         navExplore.setOnClickListener {
             startActivity(Intent(this, ExploreActivity::class.java))
             overridePendingTransition(0, 0)
-            finish()
         }
     }
 
@@ -99,13 +98,16 @@ class SettingsActivity : AppCompatActivity() {
             val bottomSheetDialog = BottomSheetDialog(this)
             bottomSheetDialog.setContentView(dialogView)
 
-            dialogView.findViewById<Button>(R.id.btn_take_photo_avrv)?.setOnClickListener {
-                Toast.makeText(this, "Take a photo action selected", Toast.LENGTH_SHORT).show()
-                bottomSheetDialog.dismiss()
+            dialogView.findViewById<Button>(R.id.btn_take_photo_avrv)?.apply {
+                text = "Edit Profile Name"
+                setOnClickListener {
+                    bottomSheetDialog.dismiss()
+                    showEditNameDialog()
+                }
             }
 
             dialogView.findViewById<Button>(R.id.btn_choose_photo_avrv)?.setOnClickListener {
-                Toast.makeText(this, "Choose a photo action selected", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@SettingsActivity, "Choose a photo action selected", Toast.LENGTH_SHORT).show()
                 bottomSheetDialog.dismiss()
             }
 
